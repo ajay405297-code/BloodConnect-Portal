@@ -38,6 +38,11 @@ app.post("/api/donors", (req, res) => {
   const { name, age, blood_group, phone, city } = req.body;
   if (!name || !age || Number(age) < 18 || !blood_group || !phone || !city)
     return res.status(400).json({ error: "Complete all fields. Donors must be at least 18." });
+}
+         const exists = db.prepare("SELECT id FROM donors WHERE phone = ?").get(phone.trim());
+if(exists){
+  return res.ststus(400).json({error: "This number is already registered."});
+}
   const result = db.prepare(
     "INSERT INTO donors(name,age,blood_group,phone,city) VALUES(?,?,?,?,?)"
   ).run(name.trim(), Number(age), blood_group, phone.trim(), city.trim());
