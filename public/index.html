@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#b91c1c">
+  <title>BloodConnect | Blood Donor Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#"><span class="brand-icon">✚</span> BloodConnect</a>
+  <nav><a href="#how">How it works</a><a href="#donors">Find donors</a><a href="#register">Become a donor</a></nav>
+  <a class="nav-cta" href="#request">Request blood</a>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">GIVE BLOOD · SAVE LIVES</span>
+    <h1>Every drop can<br><em>save a life.</em></h1>
+    <p>Connect with willing blood donors and raise an emergency blood request in your city.</p>
+    <div class="hero-actions"><a class="btn primary" href="#request">Request blood <span>→</span></a><a class="btn secondary" href="#register">Become a donor</a></div>
+    <div class="trust-line"><span class="pulse"></span> A community-powered donor connection platform</div>
+  </div>
+  <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="drop">♥</div><div class="art-note"><b>One donation</b><small>can make a difference</small></div></div>
+</section>
+<section class="stats">
+  <div><strong id="donorCount">—</strong><span>Registered donors</span></div>
+  <div><strong id="requestCount">—</strong><span>Blood requests</span></div>
+  <div><strong>24/7</strong><span>Request submission</span></div>
+</section>
+<section class="section" id="how">
+  <div class="section-heading"><span class="eyebrow">SIMPLE. FAST. CONNECTED.</span><h2>Help starts with a connection.</h2><p>Three simple steps to connect a patient with a potential donor.</p></div>
+  <div class="steps"><article><span>01</span><h3>Search donors</h3><p>Choose the required blood group and enter a city to find registered donors.</p></article><article><span>02</span><h3>Send a request</h3><p>Share the patient's blood group, hospital and contact details.</p></article><article><span>03</span><h3>Connect safely</h3><p>Contact a potential donor and confirm eligibility with the hospital.</p></article></div>
+</section>
+<section class="section tinted" id="donors">
+  <div class="section-heading"><span class="eyebrow">DONOR DIRECTORY</span><h2>Find a blood donor</h2><p>Search registered donors by blood group and city.</p></div>
+  <form id="searchForm" class="search-panel">
+    <label>Blood group<select id="searchGroup"><option value="">All groups</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+    <label>City<input id="searchCity" placeholder="e.g. Mangaluru"></label>
+    <button class="btn primary" type="submit">Search donors</button>
+  </form>
+  <div id="donorResults" class="results"><p class="empty">Search to view available registered donors.</p></div>
+</section>
+<section class="section split" id="register">
+  <div class="section-heading left"><span class="eyebrow">BECOME A LIFESAVER</span><h2>Register as a donor</h2><p>Join the directory so people can find and contact you when blood is needed.</p><div class="notice">Donor registration is for adults aged 18 or above. Actual donation eligibility must be assessed by qualified medical staff.</div></div>
+  <form id="donorForm" class="form-card">
+    <div class="form-grid"><label>Full name<input name="name" required placeholder="Your name"></label><label>Age<input name="age" type="number" min="18" max="65" required placeholder="Age"></label><label>Blood group<select name="blood_group" required><option value="">Select group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label><label>Phone number<input name="phone" type="tel" required placeholder="Contact number"></label><label class="full">City / Location<input name="city" required placeholder="Your city"></label></div>
+    <button class="btn primary full-btn">Register as donor</button><p class="form-message" id="donorMessage" aria-live="polite"></p>
+  </form>
+</section>
+<section class="section request-section" id="request">
+  <div class="request-intro"><span class="eyebrow">NEED BLOOD URGENTLY?</span><h2>Raise an emergency blood request.</h2><p>Submit the details below. The request will appear in the portal's request list.</p><div class="emergency-note">For immediate medical emergencies, contact the hospital blood bank or local emergency services directly. This portal does not guarantee donor availability.</div></div>
+  <form id="requestForm" class="form-card">
+    <div class="form-grid"><label>Patient name<input name="patient" required></label><label>Blood group<select name="blood_group" required><option value="">Select group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label><label>Units required<input name="units" type="number" min="1" max="10" required value="1"></label><label>Urgency<select name="urgency" required><option>Emergency</option><option>Within 24 hours</option><option>Planned</option></select></label><label class="full">Hospital name<input name="hospital" required></label><label>City<input name="city" required></label><label>Contact number<input name="phone" type="tel" required></label></div>
+    <button class="btn primary full-btn">Submit blood request</button><p class="form-message" id="requestMessage" aria-live="polite"></p>
+  </form>
+</section>
+<section class="section tinted" id="requests">
+  <div class="section-heading"><span class="eyebrow">COMMUNITY NEEDS</span><h2>Recent blood requests</h2><p>Requests submitted through this demonstration portal.</p></div>
+  <div id="requestResults" class="request-list"><p class="empty">No requests submitted yet.</p></div>
+</section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-icon">✚</span> BloodConnect</a><p>Connecting donors with those in need.</p><small>Educational project prototype · Verify all medical and donor details independently.</small></footer>
+<div id="toast" role="status" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
